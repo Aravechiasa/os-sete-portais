@@ -4,22 +4,25 @@ Jogo 3D de exploração que roda no navegador, no computador ou no celular. Voc�
 
 ## Como jogar
 
-1. Baixe os arquivos (botão **Code**, depois **Download ZIP**) e descompacte a pasta.
-2. Abra o arquivo `index.html` em um navegador atual.
-3. Clique no botão de iniciar na tela de abertura.
+Abra **https://aravechiasa.github.io/os-sete-portais/** em um navegador atual, no computador, no tablet ou no celular, e toque em **INICIAR**. Não é preciso instalar nada.
 
-É preciso estar conectado à internet, porque a página carrega a biblioteca 3D (three.js) e a fonte das letras.
+Também dá para baixar os arquivos (botão **Code**, depois **Download ZIP**), descompactar a pasta e abrir o `index.html`. Nos dois casos é preciso internet, porque a página carrega a biblioteca 3D (three.js) e a fonte das letras.
 
-Os controles estão no [manual do usuário](manual-do-usuario.pdf). Ele ainda descreve a versão 1.0, sem a missão do Mundo 1.
+Os controles estão no [manual do usuário](manual-do-usuario.pdf). Ele ainda descreve a versão 1.0, sem as missões.
 
-## O que tem na versão 1.8
+## O que tem na versão 3.0
 
-- O mundo principal, o centro de controle e os sete mundos dos portais.
-- A missão do Mundo 1: ligar as oito máquinas da estação na ordem certa, com mapa, pontos cardeais, montanhas com degraus, pontes que se montam, um labirinto e fogos de artifício no final. Os outros seis mundos ainda estão vazios.
-- Cinco modelos de robô, com o nome que o jogador quiser.
-- O cachorro robô Boby, farejador que dá dicas, com voz de menino.
-- Missão falada em português.
-- Robô, nome, ajustes e mundos concluídos guardados no navegador.
+O planeta principal, o centro de controle e uma missão em cada mundo:
+
+1. **Estação**: ligar as oito máquinas na ordem certa.
+2. **Vale dos Cristais**: achar os seis cristais iguais ao modelo.
+3. **Floresta dos Cogumelos**: repetir as músicas de luzes e sons.
+4. **Vila das Emoções**: descobrir como cada morador se sente e ajudar.
+5. **Baía do Tempo**: organizar as tarefas do dia e acender o farol.
+6. **Fábrica de Doces**: separar os doces quando a regra muda.
+7. **Parque da Amizade**: construir uma roda-gigante com os amigos.
+
+Há cinco modelos de robô para escolher, e o cachorro robô Boby dá dicas pelo caminho. As missões são faladas em português. O robô, os ajustes e os mundos concluídos ficam guardados só no navegador de cada aparelho.
 
 ## Arquivos
 
