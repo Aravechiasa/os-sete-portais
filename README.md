@@ -10,7 +10,7 @@ Também dá para baixar os arquivos (botão **Code**, depois **Download ZIP**), 
 
 Os controles estão no [manual do usuário](manual-do-usuario.pdf). Ele ainda descreve a versão 1.0, sem as missões.
 
-## O que tem na versão 3.3
+## O que tem na versão 3.4
 
 O planeta principal, o centro de controle e uma missão em cada mundo:
 
