@@ -23,7 +23,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #gear{position:fixed;left:14px;top:14px;width:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:50%}
 #gear[aria-expanded=true]{background:#ffe53b;color:#22135c}
 #tune{position:fixed;z-index:2;left:14px;top:70px;width:min(290px,calc(100vw - 28px));padding:14px 18px 12px;border-radius:18px;background:#22135cf2;border:2px solid #7fe9ff}
-#tune[hidden],.garage #gear,.garage #tune{display:none}
+#tune[hidden],.garage #gear,.garage #tune,.title #gear,.title #tune{display:none}
 #robotA{display:block;width:100%;margin:0 0 12px;background:#5a42b8;font-weight:700}
 #robotA:hover{background:#6a4fd0}
 #tune label{display:flex;justify-content:space-between;gap:12px;font-size:17px}
@@ -185,7 +185,7 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
 #from{margin:0 0 14px;padding:0;border:0}#from[hidden]{display:none}
 #joinX{min-height:50px;border-radius:25px;background:#5a42b8}#joinX:hover{background:#6a4fd0}
 #joinGo{flex:1;min-height:50px;border-radius:25px;background:#ffe53b;color:#22135c;font-weight:700;font-size:19px}#joinGo:hover{background:#fff07a}#joinGo:focus-visible{outline-color:#fff}
-@media (orientation:portrait){#who{padding:70px 14px 20px;gap:14px}#who h2{margin-top:0;font-size:36px}#kids{gap:10px;max-width:640px}#kids li{width:calc(50% - 5px)}#kids button{height:166px;padding:6px}#kids canvas{width:92px;height:92px}#kids b{font-size:20px}#kids small{font-size:16px}#kids i{width:62px;height:62px;margin:15px;font-size:44px}
+@media (orientation:portrait){#who{padding:40px 14px 20px;gap:14px}#who h2{margin-top:0;font-size:36px}#kids{gap:10px;max-width:640px}#kids li{width:calc(50% - 5px)}#kids button{height:166px;padding:6px}#kids canvas{width:92px;height:92px}#kids b{font-size:20px}#kids small{font-size:16px}#kids i{width:62px;height:62px;margin:15px;font-size:44px}
 #join{left:16px;right:16px;top:auto;bottom:22px;width:auto;transform:none;padding:16px}#bots{gap:5px}#bots button{font-size:13px}.touch.typing #join{top:16px;bottom:auto}}
 @media (orientation:landscape) and (max-height:480px){#who{gap:10px;padding:12px 70px}#who h2{font-size:30px}#kids{gap:10px}#kids li{width:140px}#kids button{height:142px;padding:4px}#kids canvas{width:76px;height:76px}#kids b{font-size:18px}#kids small{font-size:15px}#kids i{width:50px;height:50px;margin:13px;font-size:36px}
 #join{width:52vw;padding:10px 16px}#join h2{font-size:22px;margin:0 0 2px}#nick,#joinGo,#joinX{height:44px;min-height:44px}#joinE{min-height:0;margin:2px 0}#bots,#from{margin-bottom:6px}#bots canvas{width:44px;margin:auto}#bots button{padding:2px;font-size:13px}#join label,#join .lb,#join legend{margin:0;font-size:15px}#from .seg button{min-height:34px}#nick{height:40px}}
@@ -2581,11 +2581,11 @@ function start(saved) {   // saved: lista de crianças guardada quando a página
     for (const k in tune) { $(k).value = tune[k]; $(k + 'N').textContent = tune[k] + '%'; $(k).setAttribute('aria-valuetext', tune[k] + '%'); }
   }
   {
-    for (const k in tune) $(k).addEventListener('input', () => { tune[k] = +$(k).value; tuned(); if (me) keepMe({ ajustes: { ...tune } }); else write('ajustes', tune); });
+    for (const k in tune) $(k).addEventListener('input', () => { tune[k] = +$(k).value; tuned(); keepMe({ ajustes: { ...tune } }); });
     $('noMusic').hidden = !!MUSICA; setTune();
     $('music').addEventListener('change', () => { clearTimeout(tuneT); tuneT = setTimeout(sample, 60); });
   }
-  // Sem criança escolhida, os ajustes são os do aparelho, que também valem de começo para cada criança nova
+  // A engrenagem só aparece com uma criança escolhida, e os ajustes são dela. 'ajustes' e 'missao', de versões antigas, valem de começo para quem ainda não mudou nada
   function setTune(own) { const all = read('ajustes'); for (const k in tune) { const v = [own?.[k], all?.[k]].find(Number.isFinite) ?? { vivid: 100, music: 50 }[k]; tune[k] = clamp(v, 0, +$(k).max); } tuned(); }
   const openTune = on => { $('tune').hidden = !on; $('gear').setAttribute('aria-expanded', on); };
   $('gear').addEventListener('click', () => { openTune($('tune').hidden); if ($('tune').hidden) canvas.focus({ preventScroll: true }); });
@@ -2776,7 +2776,7 @@ function start(saved) {   // saved: lista de crianças guardada quando a página
   // ST.card: cartão aberto na tela ('' = nenhum; ordem, mapa ou sair). Errar nunca tira nada: a criança só tenta de novo.
   const play = { ordem: 'muda' };                              // ajuste da engrenagem
   const setPlay = own => { const all = read('missao'); for (const k in play) { const bs = [...$(k).children], ok = v => bs.some(b => b.value === v); play[k] = [own?.[k], all?.[k]].find(ok) ?? 'muda'; bs.forEach(b => b.setAttribute('aria-pressed', b.value === play[k])); } };
-  for (const k in play) for (const b of $(k).children) b.addEventListener('click', () => { const now = { ...play, [k]: b.value }; if (me) keepMe({ missao: now }); else write('missao', now); setPlay(now); });
+  for (const k in play) for (const b of $(k).children) b.addEventListener('click', () => { const now = { ...play, [k]: b.value }; keepMe({ missao: now }); setPlay(now); });
   setPlay();
   const shuffle = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const mode = m => { ST.mode = m; document.body.classList.toggle('st-play', m === 'play'); };
