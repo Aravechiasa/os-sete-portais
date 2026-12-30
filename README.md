@@ -4,13 +4,13 @@ Jogo 3D de exploração que roda no navegador, no computador ou no celular. Voc�
 
 ## Como jogar
 
-Abra **https://aravechiasa.github.io/os-sete-portais/** em um navegador atual, no computador, no tablet ou no celular, e toque em **INICIAR**. Não é preciso instalar nada.
+Abra **https://aravechiasa.github.io/os-sete-portais/** em um navegador atual, no computador, no tablet ou no celular, toque em **INICIAR** e escolha quem vai jogar. Não é preciso instalar nada.
 
 Também dá para baixar os arquivos (botão **Code**, depois **Download ZIP**), descompactar a pasta e abrir o `index.html`. Nos dois casos é preciso internet, porque a página carrega a biblioteca 3D (three.js) e a fonte das letras.
 
 Os controles estão no [manual do usuário](manual-do-usuario.pdf). Ele ainda descreve a versão 1.0, sem as missões.
 
-## O que tem na versão 3.0
+## O que tem na versão 3.1
 
 O planeta principal, o centro de controle e uma missão em cada mundo:
 
@@ -22,7 +22,7 @@ O planeta principal, o centro de controle e uma missão em cada mundo:
 6. **Fábrica de Doces**: separar os doces quando a regra muda.
 7. **Parque da Amizade**: construir uma roda-gigante com os amigos.
 
-Há cinco modelos de robô para escolher, e o cachorro robô Boby dá dicas pelo caminho. As missões são faladas em português. O robô, os ajustes e os mundos concluídos ficam guardados só no navegador de cada aparelho.
+Há cinco modelos de robô para escolher, e o cachorro robô Boby dá dicas pelo caminho. As missões são faladas em português. Várias crianças podem usar o mesmo aparelho: a tela **Quem vai jogar?** guarda o robô, os ajustes e os mundos concluídos de cada uma. Tudo fica só no navegador daquele aparelho, então prefira usar um apelido.
 
 ## Arquivos
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Os Sete Portais</title>
-<meta name="claude:search" content="Jogo 3D de exploração em português, em terceira pessoa. A pessoa escolhe um robozinho e, com o cachorro robô Boby, recebe missões em uma sala de controle e atravessa sete portais de um planeta roxo. Mundos: ligar uma estação em ordem, achar cristais iguais, repetir luzes e sons de cogumelos, descobrir o que robôs de uma vila sentem, organizar o dia em uma baía, separar doces em uma fábrica quando a regra muda, e construir uma roda-gigante com amigos em um parque.">
+<meta name="claude:search" content="Jogo 3D de exploração em português, em terceira pessoa. A pessoa escolhe um robozinho e, com o cachorro robô Boby, recebe missões em uma sala de controle e atravessa sete portais de um planeta roxo. Mundos: ligar uma estação em ordem, achar cristais iguais, repetir luzes e sons de cogumelos, descobrir o que robôs de uma vila sentem, organizar o dia em uma baía, separar doces em uma fábrica quando a regra muda, e construir uma roda-gigante com amigos em um parque. Várias crianças podem usar o mesmo aparelho, cada uma com o seu progresso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap">
 <style>
@@ -137,6 +137,49 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
 @media (orientation:portrait){body.st-play #toast{top:140px;left:14px;transform:none;max-width:calc(100vw - 172px);border-radius:20px;font-size:17px;text-align:left}#map{top:136px;width:132px;height:132px}}
 @media (max-width:480px){#stepsIn{padding:8px 10px}#card{padding:16px 14px 18px}#row{gap:3px}#row .ic{width:30px;height:30px}#now .ic{width:48px;height:48px}#now b{font-size:18px}}
 @media (orientation:landscape) and (max-height:480px){#map{width:118px;height:118px}.st-play #steps{right:140px}#bigMap{width:calc(100vh - 128px);margin-bottom:6px}#stepsIn{padding:5px 12px;flex-wrap:nowrap}#now .ic{width:42px;height:42px}#now b{font-size:17px}#now small{font-size:13px}#row .ic{width:27px;height:27px}.st-play #toast{top:94px}#card{width:min(680px,calc(100vw - 28px));padding:10px 18px 12px}#list{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:10px}#list .ic{width:46px;height:46px}#list .n{left:calc(50% - 32px);width:21px;height:21px;line-height:21px;font-size:14px}#list li{font-size:13px}#card h2{font-size:21px}#card p{margin-bottom:6px}}
+#who{display:none;position:fixed;inset:0;flex-direction:column;align-items:center;gap:22px;padding:22px 70px;background:#2a1a7a8c;overflow-y:auto;transition:opacity .3s}
+.title.quem #who{display:flex}
+.title.garage #who,.quem #open h1,.quem #play{display:none}
+#who.off{opacity:0;pointer-events:none}
+#who h2{margin:auto 0 0;font-size:52px;line-height:1.05;-webkit-text-stroke:.16em #22135c;paint-order:stroke fill;text-align:center}
+#kids{list-style:none;margin:0 0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%;max-width:848px}
+#kids li{width:200px}
+#kids button{width:100%;height:228px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;border-radius:22px;background:#22135cf2;border:4px solid var(--c)}
+#kids button:hover{background:#3a2590}
+#kids button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#kids canvas{position:static;width:126px;height:126px;pointer-events:none}
+#kids b{max-width:100%;font-size:23px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kids small{font-size:17px;line-height:1.2;color:#dcd4ff}
+#kids .new{border-style:dashed;background:#22135cb0}
+#kids i{display:grid;place-items:center;width:84px;height:84px;margin:21px;border-radius:50%;background:#ffe53b;color:#22135c;font:700 60px/1 "Baloo 2",system-ui,sans-serif}
+#noDisk{margin:0;padding:8px 18px;border-radius:18px;background:#22135c;text-align:center}
+#tune [hidden]{display:none}
+#kidNow{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+#kidNow canvas{position:static;flex:none;width:58px;height:58px;border-radius:50%;background:#46309c;border:3px solid var(--c)}
+#kidNow p{color:#fff}#kidNow b{display:block;font-size:22px;line-height:1.1;color:#ffe53b}
+#swap{display:block;width:100%;margin:0 0 10px;background:#ffe53b;color:#22135c;font-weight:700}#swap:hover{background:#fff07a}
+#robotA{margin-bottom:10px}
+#drop{display:block;width:100%;margin-top:10px;background:#5a42b8;line-height:1.2}#drop:hover{background:#6a4fd0}
+#drop.sure{background:#ffe53b;color:#22135c;font-weight:700}
+#join{display:none;position:fixed;right:4vw;top:50%;width:min(470px,50vw);max-height:calc(100vh - 20px);overflow-y:auto;transform:translateY(-50%);padding:20px 24px 22px;border-radius:18px;background:#22135cf2;border:2px solid #7fe9ff}
+.garage.join #join{display:block}.garage.join #garage{display:none}
+#join h2{margin:0 0 8px;font-size:28px;line-height:1.1;color:#ffe53b}
+#join label,#join .lb,#join legend{display:block;margin:0 0 4px;padding:0}
+#nick{width:100%;height:50px;padding:0 16px;border:2px solid #ffffff80;border-radius:25px;background:#fff;color:#22135c;font:inherit;font-size:18px}
+#nick:focus-visible{outline:3px solid #ffe53b;outline-offset:2px}
+#joinE{min-height:24px;margin:3px 0;font-size:16px;color:#ffe53b}
+#bots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#bots button{padding:4px 2px 6px;border-radius:14px;border:3px solid transparent;background:#46309c;font-size:15px;line-height:1.2}
+#bots button:hover{background:#5840b4}
+#bots button[aria-pressed=true]{border-color:#ffe53b;background:#6a4fd0}
+#bots canvas{position:static;width:100%;height:auto;aspect-ratio:1;pointer-events:none}
+#from{margin:0 0 14px;padding:0;border:0}#from[hidden]{display:none}
+#joinX{min-height:50px;border-radius:25px;background:#5a42b8}#joinX:hover{background:#6a4fd0}
+#joinGo{flex:1;min-height:50px;border-radius:25px;background:#ffe53b;color:#22135c;font-weight:700;font-size:19px}#joinGo:hover{background:#fff07a}#joinGo:focus-visible{outline-color:#fff}
+@media (orientation:portrait){#who{padding:70px 14px 20px;gap:14px}#who h2{margin-top:0;font-size:36px}#kids{gap:10px;max-width:640px}#kids li{width:calc(50% - 5px)}#kids button{height:166px;padding:6px}#kids canvas{width:92px;height:92px}#kids b{font-size:20px}#kids small{font-size:16px}#kids i{width:62px;height:62px;margin:15px;font-size:44px}
+#join{left:16px;right:16px;top:auto;bottom:22px;width:auto;transform:none;padding:16px}#bots{gap:5px}#bots button{font-size:13px}.touch.typing #join{top:16px;bottom:auto}}
+@media (orientation:landscape) and (max-height:480px){#who{gap:10px;padding:12px 70px}#who h2{font-size:30px}#kids{gap:10px}#kids li{width:140px}#kids button{height:142px;padding:4px}#kids canvas{width:76px;height:76px}#kids b{font-size:18px}#kids small{font-size:15px}#kids i{width:50px;height:50px;margin:13px;font-size:36px}
+#join{width:52vw;padding:10px 16px}#join h2{font-size:22px;margin:0 0 2px}#nick,#joinGo,#joinX{height:44px;min-height:44px}#joinE{min-height:0;margin:2px 0}#bots,#from{margin-bottom:6px}#bots canvas{width:44px;margin:auto}#bots button{padding:2px;font-size:13px}#join label,#join .lb,#join legend{margin:0;font-size:15px}#from .seg button{min-height:34px}#nick{height:40px}}
 </style>
 </head>
 <body>
@@ -146,16 +189,24 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
   <button id="call" type="button">Chamar o Boby</button>
   <button id="home" type="button" aria-label="Voltar ao início">Início</button>
 </div>
+<section id="who" aria-labelledby="whoT">
+  <h2 id="whoT">Quem vai jogar?</h2>
+  <ul id="kids"></ul>
+  <p id="noDisk" hidden>Este navegador não guarda o progresso. Ao fechar o jogo, a lista se apaga.</p>
+</section>
 <button id="gear" type="button" aria-label="Ajustes" aria-expanded="false" aria-controls="tune"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.0 4.7L10.2 1.6L13.8 1.6L14.0 4.7L15.7 5.4L18.1 3.3L20.7 5.9L18.6 8.3L19.3 10.0L22.4 10.2L22.4 13.8L19.3 14.0L18.6 15.7L20.7 18.1L18.1 20.7L15.7 18.6L14.0 19.3L13.8 22.4L10.2 22.4L10.0 19.3L8.3 18.6L5.9 20.7L3.3 18.1L5.4 15.7L4.7 14.0L1.6 13.8L1.6 10.2L4.7 10.0L5.4 8.3L3.3 5.9L5.9 3.3L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2Z"/></svg></button>
 <section id="tune" aria-label="Ajustes" hidden>
-  <button id="robotA" type="button">Meu robô</button>
+  <div id="kidNow" hidden><canvas width="116" height="116"></canvas><p>Quem está jogando<b></b></p></div>
+  <button id="swap" type="button" hidden>Trocar de criança</button>
+  <button id="robotA" type="button" hidden>Meu robô</button>
   <label for="vivid">Intensidade das cores <output id="vividN" for="vivid"></output></label>
   <input id="vivid" type="range" min="0" max="200" step="5">
   <label for="music">Volume da música <output id="musicN" for="music"></output></label>
   <input id="music" type="range" min="0" max="100" step="5">
   <p id="noMusic">A música ainda será escolhida.</p>
   <fieldset><legend>Ordem dos passos</legend><div class="seg" id="ordem"><button type="button" value="muda">Muda a cada vez</button><button type="button" value="fixa">Sempre igual</button></div></fieldset>
-  <button id="again" type="button">Recomeçar do Mundo 1</button>
+  <button id="again" type="button" hidden>Recomeçar do Mundo 1</button>
+  <button id="drop" type="button" hidden></button>
 </section>
 <section id="mission" class="off" aria-labelledby="mTitle" aria-live="polite">
   <h2 id="mTitle"></h2>
@@ -169,6 +220,18 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
   <form id="done">
     <label for="botName">Nome do robô</label>
     <div class="row"><input id="botName" type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done"><button id="ready" type="submit">Pronto</button></div>
+  </form>
+</section>
+<section id="join" aria-labelledby="joinT">
+  <h2 id="joinT">Nova criança</h2>
+  <form id="joinF">
+    <label for="nick">Apelido da criança</label>
+    <input id="nick" type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="joinE">
+    <p id="joinE" role="alert"></p>
+    <p class="lb">Robô</p>
+    <div id="bots" role="group" aria-label="Modelos de robô"></div>
+    <fieldset id="from" hidden><legend>Começar do</legend><div class="seg"><button type="button" value="velho"></button><button type="button" value="zero">Mundo 1</button></div></fieldset>
+    <div class="row"><button id="joinX" type="button">Voltar</button><button id="joinGo" type="submit">Pronto</button></div>
   </form>
 </section>
 <section id="open" aria-label="Abertura">
@@ -515,7 +578,7 @@ const rnd = (a = 1, b) => {
   return b === undefined ? r * a : a + r * (b - a);
 };
 
-function start(saved) {   // saved: ajustes e robô guardados quando a página é atualizada; pode vir vazio ({}). O jogo sempre começa pela abertura
+function start(saved) {   // saved: lista de crianças guardada quando a página é atualizada; pode vir vazio ({}). O jogo sempre começa pela abertura
   // ---------- Cena ----------
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = $('c');
@@ -2195,7 +2258,15 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   let holoW = 0, holoH = 0, holoY = 0;
   // ---------- Progresso: quais mundos já foram concluídos ----------
   // quest: posição (0 a 6) do primeiro mundo não concluído, ou 7 se todos foram. O mundo que ficou pela metade recomeça do início.
-  const done = new Set(), beams = GATES.map(g => g.beam); let quest = 0, store = null;
+  const done = new Set(), beams = GATES.map(g => g.beam); let quest = 0;
+  // Crianças: cada uma tem o seu progresso, robô e ajustes. A lista fica só neste navegador (localStorage 'jogadores').
+  // kids: null enquanto ninguém foi cadastrado. me: quem está jogando (null na abertura). before: progresso de antes desta lista, que a primeira criança pode continuar
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const listOf = l => Array.isArray(l) ? l.filter(p => p && typeof p.id === 'string' && typeof p.nome === 'string') : null, worldsOf = l => new Set(Array.isArray(l) ? l.filter(i => Number.isInteger(i) && i >= 0 && i < 7) : []);
+  const nextOf = l => { let q = 0; while (l.has(q)) q++; return q; };
+  let kids = listOf(read('jogadores')) || listOf(saved?.kids), me = null, before = worldsOf(read('progresso'));
+  const change = f => { kids = f(listOf(read('jogadores')) || kids || []); write('jogadores', kids); };   // lê de novo antes de gravar: o jogo pode estar aberto em outra aba
+  const keepMe = o => { if (me) { Object.assign(me, o); change(l => l.map(p => p.id === me.id ? me : p)); } };
   const task = () => quest === 0 ? { title: ESTACAO.titulo, text: ESTACAO.missao } : quest === 1 ? { title: CRISTAIS.titulo, text: CRISTAIS.missao } : quest === 2 ? { title: FLORESTA.titulo, text: FLORESTA.missao } : quest === 3 ? { title: MORADORES.titulo, text: MORADORES.missao } : quest === 4 ? { title: TEMPO.titulo, text: TEMPO.missao } : quest === 5 ? { title: DOCES.titulo, text: DOCES.missao } : quest === 6 ? { title: AMIZADE.titulo, text: AMIZADE.missao } : quest < 7 ? MISSION : FIM;
   function mission() {                                        // põe a missão atual na mesa, nos feixes e no texto
     $('mTitle').textContent = task().title;
@@ -2206,22 +2277,20 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   function mark(list) {                                       // junta mundos concluídos e acha o próximo
     for (const i of list) if (Number.isInteger(i) && i >= 0 && i < 7) done.add(i);
     const old = quest; quest = 0; while (done.has(quest)) quest++;
-    try { localStorage.setItem('progresso', JSON.stringify([...done])); } catch (e) { /* sem armazenamento */ }
+    keepMe({ feitos: [...done] });
     if (quest !== old) { if (D.route && land === planet) quit(); hush(); mission(); if (S.base && B0() === 'holo' && !garage) speak(); }
   }
-  const send = i => store?.doc('mundo-' + (i + 1)).set({ done: true }).catch(e => console.warn('progresso não guardado na conta', e?.code));
   // As missões devem chamar finish() quando o objetivo do mundo em que o robô está for cumprido.
   function finish(i = land.id) {
     if (!(i >= 0 && i < 7) || done.has(i)) return;
-    mark([i]); send(i);
+    mark([i]);
   }
-  async function recall() {                                   // o progresso fica na conta de quem joga e, por garantia, neste aparelho
-    let here = []; try { here = JSON.parse(localStorage.getItem('progresso')); } catch (e) { /* sem armazenamento */ }
-    mark(Array.isArray(here) ? here : []);
+  async function recall() {                                   // progresso que versões antigas guardaram na conta do claude.ai: só lê
+    if (kids) return;
     try {
       const [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]), id = await user?.id(); if (!db || !id) return;
-      const mine = db.collection('data/users/' + id), got = (await mine.get()).docs.filter(d => d.data()?.done === true).map(d => +d.id.replace('mundo-', '') - 1);
-      store = mine; mark(got); for (const i of done) if (!got.includes(i)) await send(i);
+      for (const d of (await db.collection('data/users/' + id).get()).docs) if (d.data()?.done === true) before.add(+d.id.replace('mundo-', '') - 1);
+      before = worldsOf([...before]); showFrom();
     } catch (e) { console.warn('progresso da conta indisponível', e?.code || e); }
   }
   function drawHolo() {                                       // desenha a missão e o mapa com o portal de destino
@@ -2433,15 +2502,16 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   $('home').addEventListener('click', () => { if (S.base || intro.on || trip >= 0 || lift >= 0 || jump) return; const go = () => { home(); heel(); canvas.focus({ preventScroll: true }); }; if (!ST.stay(go)) go(); });
   // Painel "Meu robô": escolher o visual e o nome. A escolha fica guardada neste aparelho.
   let garage = false, typed = '';                             // typed: nome escrito pelo usuário (vazio = nome do modelo)
-  const keep = () => { try { localStorage.setItem('robo', JSON.stringify({ model, typed })); } catch (e) { /* sem armazenamento */ } };
+  const keep = () => keepMe({ robo: { model, typed } });
   const pick = i => {
     dress(i, typed); $('botName').placeholder = ROBOTS[i].name;
-    [...$('models').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    for (const box of ['models', 'bots']) [...$(box).children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   };
-  $('models').append(...ROBOTS.map((r, i) => {
+  for (const [box, id] of [['models', 'model'], ['bots', 'bot']]) $(box).append(...ROBOTS.map((r, i) => {   // um quadro para "Meu robô" e outro para "Nova criança"
     const b = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('span');
-    b.type = 'button'; b.id = 'model' + i; c.width = c.height = 168; n.textContent = r.name; b.append(c, n); b.addEventListener('click', () => { pick(i); keep(); }); return b;
+    b.type = 'button'; b.id = id + i; c.width = c.height = 252; n.textContent = r.name; b.append(c, n); b.addEventListener('click', () => { pick(i); keep(); }); return b;
   }));
+  const photo = (i, c = document.createElement('canvas')) => { const from = $('model' + i).firstChild; if (!c.isConnected) c.width = c.height = from.width; const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.drawImage(from, 0, 0, c.width, c.height); return c; };
   function portraits() {                                      // fotos dos cinco modelos
     const Z = 336, stage = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 20), target = new THREE.WebGLRenderTarget(Z, Z), px = new Uint8Array(Z * Z * 4), tmp = document.createElement('canvas');
     tmp.width = tmp.height = Z; stage.add(new THREE.HemisphereLight('#ffffff', '#8f7be0', 0.95)); const l = new THREE.DirectionalLight('#fff0d8', 0.5); l.position.set(2, 4, 5); stage.add(l);
@@ -2449,7 +2519,7 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
     ROBOTS.forEach((_, i) => {
       const o = rig(i), home = o.g.parent; stage.add(o.g); renderer.setRenderTarget(target); renderer.clear(); renderer.render(stage, cam); renderer.readRenderTargetPixels(target, 0, 0, Z, Z, px); stage.remove(o.g); if (home) home.add(o.g);
       const x = tmp.getContext('2d'), im = x.createImageData(Z, Z); for (let y = 0; y < Z; y++) im.data.set(px.subarray((Z - 1 - y) * Z * 4, (Z - y) * Z * 4), y * Z * 4); x.putImageData(im, 0, 0);
-      $('model' + i).firstChild.getContext('2d').drawImage(tmp, 0, 0, 168, 168);
+      for (const id of ['model', 'bot']) $(id + i).firstChild.getContext('2d').drawImage(tmp, 0, 0, 252, 252);
     });
     renderer.setRenderTarget(null); target.dispose();
   }
@@ -2499,11 +2569,12 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
     for (const k in tune) { $(k).value = tune[k]; $(k + 'N').textContent = tune[k] + '%'; $(k).setAttribute('aria-valuetext', tune[k] + '%'); }
   }
   {
-    let old = saved?.tune; if (!old) try { old = JSON.parse(localStorage.getItem('ajustes')); } catch (e) { /* sem armazenamento */ }
-    for (const k in tune) { if (Number.isFinite(old?.[k])) tune[k] = clamp(old[k], 0, +$(k).max); $(k).addEventListener('input', () => { tune[k] = +$(k).value; tuned(); try { localStorage.setItem('ajustes', JSON.stringify(tune)); } catch (e) { /* sem armazenamento */ } }); }
-    $('noMusic').hidden = !!MUSICA; tuned();
+    for (const k in tune) $(k).addEventListener('input', () => { tune[k] = +$(k).value; tuned(); if (me) keepMe({ ajustes: { ...tune } }); else write('ajustes', tune); });
+    $('noMusic').hidden = !!MUSICA; setTune();
     $('music').addEventListener('change', () => { clearTimeout(tuneT); tuneT = setTimeout(sample, 60); });
   }
+  // Sem criança escolhida, os ajustes são os do aparelho, que também valem de começo para cada criança nova
+  function setTune(own) { const all = read('ajustes'); for (const k in tune) { const v = [own?.[k], all?.[k]].find(Number.isFinite) ?? { vivid: 100, music: 50 }[k]; tune[k] = clamp(v, 0, +$(k).max); } tuned(); }
   const openTune = on => { $('tune').hidden = !on; $('gear').setAttribute('aria-expanded', on); };
   $('gear').addEventListener('click', () => { openTune($('tune').hidden); if ($('tune').hidden) canvas.focus({ preventScroll: true }); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tune').hidden) { openTune(false); $('gear').focus(); } });
@@ -2518,14 +2589,14 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   const openGarage = on => {
     if (on && (intro.t >= 0 && intro.on || trip >= 0 || lift >= 0 || jump || S.base && B.step !== 'walk' && B.step !== 'holo')) return;
     garage = on; if (on) openTune(false); document.body.classList.toggle('garage', on); if (on) hush(); else if (S.base && B.step === 'holo') speak(); for (const k in keys) keys[k] = 0;
-    if (on) $('model' + model).focus({ preventScroll: true }); else { document.body.classList.remove('typing'); keep(); (intro.on ? $('play') : S.base && B.step === 'holo' ? $('go') : canvas).focus({ preventScroll: true }); }
+    if (on) $('model' + model).focus({ preventScroll: true }); else { document.body.classList.remove('typing'); keep(); kidPanel(); (intro.on ? $('play') : S.base && B.step === 'holo' ? $('go') : canvas).focus({ preventScroll: true }); }
   };
   $('robotA').addEventListener('click', () => openGarage(true));
   $('done').addEventListener('submit', e => { e.preventDefault(); openGarage(false); });
   $('botName').addEventListener('input', e => { typed = e.target.value; dress(model, typed); keep(); });
   let settle = 0;                                             // o painel só desce depois que o toque termina, senão o botão foge do dedo
-  $('botName').addEventListener('focus', () => { clearTimeout(settle); document.body.classList.add('typing'); }); $('botName').addEventListener('blur', () => { settle = setTimeout(() => document.body.classList.remove('typing'), 350); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && garage) openGarage(false); });
+  for (const id of ['botName', 'nick']) { $(id).addEventListener('focus', () => { clearTimeout(settle); document.body.classList.add('typing'); }); $(id).addEventListener('blur', () => { settle = setTimeout(() => document.body.classList.remove('typing'), 350); }); }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && garage && me) openGarage(false); });
 
   // ---------- Boby: segue o robozinho e fareja o caminho até o portal ----------
   // trail: por onde o robô passou. route: caminho farejado (vazio = só acompanha). at: posição do robô no caminho
@@ -2692,13 +2763,9 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   // ST.mode: off (fora do mundo), intro (mostra a ordem), play (procurando as máquinas), free (estação ligada).
   // ST.card: cartão aberto na tela ('' = nenhum; ordem, mapa ou sair). Errar nunca tira nada: a criança só tenta de novo.
   const play = { ordem: 'muda' };                              // ajuste da engrenagem
-  {
-    let old = saved?.play; if (!old) try { old = JSON.parse(localStorage.getItem('missao')); } catch (e) { /* sem armazenamento */ }
-    for (const k in play) {
-      const all = [...$(k).children], show = () => all.forEach(b => b.setAttribute('aria-pressed', b.value === play[k])); if (all.some(b => b.value === old?.[k])) play[k] = old[k]; show();
-      for (const b of all) b.addEventListener('click', () => { play[k] = b.value; show(); try { localStorage.setItem('missao', JSON.stringify(play)); } catch (e) { /* sem armazenamento */ } });
-    }
-  }
+  const setPlay = own => { const all = read('missao'); for (const k in play) { const bs = [...$(k).children], ok = v => bs.some(b => b.value === v); play[k] = [own?.[k], all?.[k]].find(ok) ?? 'muda'; bs.forEach(b => b.setAttribute('aria-pressed', b.value === play[k])); } };
+  for (const k in play) for (const b of $(k).children) b.addEventListener('click', () => { const now = { ...play, [k]: b.value }; if (me) keepMe({ missao: now }); else write('missao', now); setPlay(now); });
+  setPlay();
   const shuffle = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const mode = m => { ST.mode = m; document.body.classList.toggle('st-play', m === 'play'); };
   const machines = () => built[0].station.machines, icon = (i, cls = '') => { const s = document.createElement('span'); s.className = 'ic ' + cls; s.style.setProperty('--c', ESTACAO.maquinas[i].cor); s.innerHTML = figure(i); return s; };
@@ -2718,9 +2785,9 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   };
   ST.next = () => machines()[ST.order[ST.step]];
   function newRun() {                                         // nova partida: sorteia a ordem e apaga tudo
-    const base = ESTACAO.maquinas.map((_, i) => i); let last = null; try { last = localStorage.getItem('ordem'); } catch (e) { /* sem armazenamento */ }
+    const base = ESTACAO.maquinas.map((_, i) => i); const last = me?.ordem;
     ST.order = base; if (play.ordem === 'muda') do ST.order = shuffle(base); while (ST.order.join() === (ST.last || last) || ST.order.join() === base.join());
-    ST.last = ST.order.join(); try { localStorage.setItem('ordem', ST.last); } catch (e) { /* sem armazenamento */ }
+    ST.last = ST.order.join(); keepMe({ ordem: ST.last });
     ST.step = 0; ST.near = -1; ST.idle = 0; for (const m of machines()) m.set(false); built[0].station.all(false); newTasks(); closeCard(); mode('intro');
   }
   // ---------- Desafios do Mundo 1: regras ----------
@@ -2885,8 +2952,8 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   const wear = (m, w) => { m.geometry = CV.shapes[w.kind + w.hue]; };
   function newVale() {                                        // nova partida: sorteia o modelo e o lugar dos cristais
     const kinds = Object.keys(FORMS), hues = Object.keys(HUES), any = l => l[floor(Math.random() * l.length)], fixed = play.ordem === 'fixa', all = kinds.flatMap(kind => hues.map(hue => ({ kind, hue })));
-    let old = CV.want; if (!old) try { old = JSON.parse(localStorage.getItem('cristal')); } catch (e) { /* sem armazenamento */ }
-    const w = CV.want = fixed ? { kind: 'ponta', hue: 'azul' } : any(all.filter(c => c.kind !== old?.kind && c.hue !== old?.hue)); try { localStorage.setItem('cristal', JSON.stringify(w)); } catch (e) { /* sem armazenamento */ }
+    const old = CV.want || me?.cristal;
+    const w = CV.want = fixed ? { kind: 'ponta', hue: 'azul' } : any(all.filter(c => c.kind !== old?.kind && c.hue !== old?.hue)); keepMe({ cristal: w });
     const loose = CV.gems.filter(m => !m.place); let good;    // três iguais soltos, longe um do outro
     if (fixed) good = [loose[0], loose[1], loose[2]]; else do good = shuffle(loose).slice(0, 3); while (good.some((a, i) => good.some((b, j) => j > i && hypot(a.x - b.x, a.z - b.z) < 38)));
     const same = shuffle([...all.filter(c => c.hue === w.hue && c.kind !== w.kind), ...all.filter(c => c.hue === w.hue && c.kind !== w.kind), ...all.filter(c => c.kind === w.kind && c.hue !== w.hue), ...all.filter(c => c.kind === w.kind && c.hue !== w.hue), ...shuffle(all.filter(c => c.kind !== w.kind && c.hue !== w.hue))]);
@@ -3764,14 +3831,16 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
     else if (kind === 'ordem') { mode('play'); panel(); say('Leve ' + botName + ' até a máquina. Ele liga sozinho ao chegar.', 6); voice(order(ST.order[0])); }
   });
   $('cardAlt').addEventListener('click', () => { hush(); closeCard(); ST.leave(); });
-  // Recomeçar do Mundo 1: apaga os mundos concluídos (por exemplo, para outra criança jogar). Pede um segundo toque.
-  let sure = 0; const calmDown = () => { clearTimeout(sure); sure = 0; $('again').classList.remove('sure'); $('again').textContent = 'Recomeçar do Mundo 1'; };
-  $('again').addEventListener('click', () => {
-    if (jump || trip >= 0 || lift >= 0 || intro.t >= 0 && intro.on) return;
-    if (!sure) { $('again').textContent = 'Apagar o progresso? Toque de novo'; $('again').classList.add('sure'); sure = setTimeout(calmDown, 5000); return; }
-    calmDown(); for (const i of done) store?.doc('mundo-' + (i + 1)).set({ done: false }).catch(e => console.warn('progresso não apagado na conta', e?.code));
-    done.clear(); mark([]); openTune(false); hush(); if (!intro.on && !S.base) enter(); canvas.focus({ preventScroll: true });
+  // Recomeçar do Mundo 1 e Tirar da lista: valem só para quem está jogando e pedem um segundo toque
+  const moving = () => !!jump || trip >= 0 || lift >= 0 || intro.on;
+  let sure = 0, asked = null; const calmDown = () => { clearTimeout(sure); sure = 0; asked = null; for (const id of ['again', 'drop']) $(id).classList.remove('sure'); $('again').textContent = 'Recomeçar do Mundo 1'; $('drop').textContent = 'Tirar ' + (me?.nome || '') + ' da lista'; };
+  const twice = (id, ask, act) => $(id).addEventListener('click', () => {
+    if (moving() || !me) return;
+    if (asked !== id) { calmDown(); asked = id; $(id).textContent = ask; $(id).classList.add('sure'); sure = setTimeout(calmDown, 5000); return; }
+    calmDown(); act();
   });
+  twice('again', 'Apagar o progresso? Toque de novo', () => { done.clear(); mark([]); openTune(false); hush(); if (!S.base) enter(); canvas.focus({ preventScroll: true }); });
+  twice('drop', 'Tirar e apagar tudo? Toque de novo', () => { const id = me.id; me = null; change(l => l.filter(p => p.id !== id)); toWho(); });
 
   // B.step: in (entra pela porta), walk (o usuário comanda), holo (missão na tela), go (vai à plataforma). trip conta o teletransporte
   const B = { t: 0, look: 0, step: 'in', open: 0 }; S0.B = B; let trip = -1, lift = -1, up = false;   // up: a viagem é do planeta para a sala. lift: tempo de espera pelos dois na plataforma
@@ -3790,9 +3859,55 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
     intro.all.add(o);
   }
   function begin() {                                          // sai da abertura e entra na sala de controle
-    intro.on = false; intro.all.visible = false; document.body.classList.remove('title'); $('open').classList.remove('off'); enter();
+    intro.on = false; intro.all.visible = false; document.body.classList.remove('title', 'quem'); $('open').classList.remove('off'); $('who').classList.remove('off'); enter();
   }
-  $('play').addEventListener('click', () => { if (intro.on && intro.t < 0 && !garage) { openTune(false); intro.t = 0; $('open').classList.add('off'); woof(); canvas.focus({ preventScroll: true }); } });
+  $('play').addEventListener('click', () => { if (intro.on && intro.t < 0 && !garage) { openTune(false); if (kids?.length) showWho(); else openJoin(true); } });
+  // ---------- Quem vai jogar? ----------
+  const KIDHUE = ['#ffc04a', '#ff7ac8', '#6fdcff', '#6ae05a', '#ff8a5a', '#c0a0ff', '#7fa8ff'];
+  function kidPanel() {                                       // parte da engrenagem que fala de quem está jogando
+    for (const id of ['kidNow', 'swap', 'robotA', 'again', 'drop']) $(id).hidden = !me;
+    if (me) { $('kidNow').querySelector('b').textContent = me.nome; $('kidNow').style.setProperty('--c', me.cor || KIDHUE[0]); photo(model, $('kidNow').firstElementChild); } calmDown();
+  }
+  function showWho(focus) {
+    kids = listOf(read('jogadores')) || kids || []; $('noDisk').hidden = write('jogadores', kids);
+    const card = (cls, hue, pic, name, info) => { const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('b'), i = document.createElement('small'); b.type = 'button'; b.className = cls; b.style.setProperty('--c', hue); n.textContent = name; i.textContent = info; b.append(pic, n, i); li.append(b); return li; };
+    const plus = document.createElement('i'); plus.textContent = '+'; plus.setAttribute('aria-hidden', 'true');
+    $('kids').replaceChildren(...kids.map(p => { const q = nextOf(worldsOf(p.feitos)), li = card('', p.cor || KIDHUE[0], photo(ROBOTS[p.robo?.model] ? p.robo.model : 0), p.nome, q < 7 ? 'Mundo ' + (q + 1) : 'Todos os mundos'); li.firstChild.dataset.id = p.id; li.firstChild.addEventListener('click', () => playAs(p)); return li; }), card('new', '#ffe53b', plus, 'Nova criança', ''));
+    $('kids').lastChild.firstChild.addEventListener('click', () => { if (intro.t < 0) openJoin(true); });
+    document.body.classList.add('quem'); $('who').scrollTop = 0;
+    ($('kids').querySelector('[data-id="' + CSS.escape(focus || read('ultima') || '') + '"]') || $('kids').querySelector('button')).focus({ preventScroll: !focus });
+  }
+  function loadKid(p) {                                          // passa a jogar com esta criança
+    me = p; typed = typeof p.robo?.typed === 'string' ? p.robo.typed.slice(0, 14) : ''; $('botName').value = typed;
+    const had = worldsOf(p.feitos); done.clear(); ST.last = null; CV.want = null; mark([...had]); pick(ROBOTS[p.robo?.model] ? p.robo.model : 0); setTune(p.ajustes); setPlay(p.missao); kidPanel(); write('ultima', p.id);
+  }
+  function playAs(p) { if (!intro.on || intro.t >= 0 || garage) return; openTune(false); loadKid(p); intro.t = 0; $('open').classList.add('off'); $('who').classList.add('off'); woof(); canvas.focus({ preventScroll: true }); }
+  function toWho() {                                          // volta à abertura, na lista de crianças
+    me = null; hush(); openTune(false); closeCard(); quit(); place(false); B.step = 'in'; B.open = 0; holo.visible = false; trip = lift = -1; up = false; beam.visible = dogBeam.visible = false; bot.scale.set(1, 1, 1);
+    home(); S.dir = 0; heel(); intro.on = true; intro.t = -1; intro.age = 0; document.body.classList.add('title'); setTune(); setPlay(); kidPanel(); showWho();
+  }
+  $('swap').addEventListener('click', () => { if (moving()) return; openTune(false); if (ST.card) closeCard(); if (!ST.stay(toWho)) toWho(); });   // no meio da missão, pergunta antes
+  let from = 'velho';
+  function showFrom() { const on = !kids?.length && !joined && before.size > 0, q = nextOf(before); $('from').hidden = !on; const [a, b] = $('from').querySelectorAll('button'); a.textContent = (q < 7 ? 'Mundo ' + (q + 1) : 'Fim do jogo') + ' (já salvo)'; a.setAttribute('aria-pressed', from === 'velho'); b.setAttribute('aria-pressed', from === 'zero'); }
+  for (const b of $('from').querySelectorAll('button')) b.addEventListener('click', () => { from = b.value; showFrom(); });
+  let joined = !!kids;                                        // alguém já foi cadastrado aqui: o progresso antigo já teve dono
+  function openJoin(on) {
+    if (on && (!intro.on || intro.t >= 0)) return;
+    openTune(false); garage = on; for (const k in keys) keys[k] = 0; document.body.classList.toggle('garage', on); document.body.classList.toggle('join', on); document.body.classList.remove('typing');
+    if (on) { const old = read('robo'); $('nick').value = ''; $('joinE').textContent = ''; showFrom(); typed = ''; pick(!joined && ROBOTS[old?.model] ? old.model : (kids?.length || 0) % ROBOTS.length); $('nick').focus({ preventScroll: true }); }
+  }
+  const leaveJoin = id => { openJoin(false); if (kids?.length) showWho(id); else { document.body.classList.remove('quem'); $('play').focus({ preventScroll: true }); } };
+  $('joinX').addEventListener('click', () => leaveJoin());
+  addEventListener('keydown', e => { if (e.key !== 'Escape' || !intro.on || intro.t >= 0) return; if (document.body.classList.contains('join')) leaveJoin(); else if ($('tune').hidden && document.body.classList.contains('quem')) { document.body.classList.remove('quem'); $('play').focus({ preventScroll: true }); } });
+  $('nick').addEventListener('input', () => { $('joinE').textContent = ''; });
+  $('joinF').addEventListener('submit', e => {
+    e.preventDefault(); const nome = $('nick').value.trim().replace(/\s+/g, ' ').slice(0, 14), same = a => a.toLocaleLowerCase('pt-BR'), now = listOf(read('jogadores')) || kids || [];
+    const bad = !nome ? 'Escreva um apelido.' : now.some(p => same(p.nome) === same(nome)) ? 'Já existe ' + nome + ' na lista. Escreva outro apelido.' : '';
+    if (bad) { $('joinE').textContent = bad; $('nick').focus({ preventScroll: true }); return; }
+    const old = read('robo'), used = h => now.filter(p => p.cor === h).length, cor = KIDHUE.reduce((a, h) => used(h) < used(a) ? h : a);
+    const p = { id: Date.now().toString(36) + floor(Math.random() * 1e6).toString(36), nome, cor, feitos: !$('from').hidden && from === 'velho' ? [...before] : [], robo: { model, typed: !joined && old?.model === model && typeof old.typed === 'string' ? old.typed.slice(0, 14) : '' } };
+    change(l => [...l, p]); joined = true; leaveJoin(p.id);
+  });
   function opening(dt, t) {
     intro.age += dt; if (intro.t >= 0) { intro.t += dt; $('flash').style.opacity = smooth(0.1, 0.5, intro.t); if (intro.t > 0.55) { begin(); return false; } }
     const wide = camera.aspect > 1, f = Math.tan(camera.fov * PI / 360), sway = calm ? 0 : sin(t * 0.25) * 0.5, d = wide ? 9.6 : 8.2;
@@ -3809,11 +3924,10 @@ function start(saved) {   // saved: ajustes e robô guardados quando a página �
   home(); S.dir = 0; document.body.classList.add('title');
   { const m = root.children.find(o => o.userData.plain); m.material = holed; renderer.compile(scene, camera); m.material = m.userData.plain; }   // prepara o material vazado já na abertura
   {
-    let old = saved; if (!old || !ROBOTS[old.model]) { try { old = JSON.parse(localStorage.getItem('robo')); } catch (e) { old = null; } }
-    typed = typeof old?.typed === 'string' ? old.typed.slice(0, 14) : ''; $('botName').value = typed; portraits(); pick(ROBOTS[old?.model] ? old.model : 0);
+    const old = read('robo'), last = kids?.find(p => p.id === read('ultima'))?.robo; portraits(); pick([last?.model, old?.model].find(i => ROBOTS[i]) ?? 0); kidPanel();
   }
   heel();
-  window.claude?.hot?.snapshot(() => ({ tune, model, typed, play }));
+  window.claude?.hot?.snapshot(() => ({ kids }));
   recall();
 
   function resize() {
