@@ -152,11 +152,14 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
 #kids small{font-size:17px;line-height:1.2;color:#dcd4ff}
 #kids .new{border-style:dashed;background:#22135cb0}
 #kids i{display:grid;place-items:center;width:84px;height:84px;margin:21px;border-radius:50%;background:#ffe53b;color:#22135c;font:700 60px/1 "Baloo 2",system-ui,sans-serif}
-#kids:has(+#out:not([hidden])){margin-bottom:0}
-#out{flex:none;margin:0 0 auto;background:#22135ce6}#out:hover{background:#3d2391}#out[hidden]{display:none}
-#out[aria-pressed=true]{min-width:190px;min-height:50px;border-radius:25px;background:#ffe53b;color:#22135c;font-weight:700;font-size:19px}
-#kids .rid{border-style:dashed}#kids .rid b{flex:none}#kids .rid small{white-space:nowrap;margin-top:3px;padding:2px 14px;border-radius:14px;background:#fff;color:#22135c;font-weight:700}
-#kids .sure,#kids .sure:hover{background:#ffe53b;border-color:#fff}#kids .sure b{color:#22135c}#kids .sure small{background:#22135c;color:#fff}
+#kids{margin-bottom:0}
+#outRow{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 auto;max-width:100%}
+#outRow button{background:#22135ce6}#outRow button:hover{background:#3d2391}#outRow [hidden]{display:none}
+#outRow #outX{min-width:130px;min-height:50px;border-radius:25px;border:2px solid #fff}
+#outRow #outGo{min-height:50px;padding:4px 26px;border-radius:25px;background:#ffe53b;color:#22135c;font-weight:700;font-size:19px}#outRow #outGo:hover{background:#fff07a}
+#whoP{flex:none;margin:0;font-size:19px;text-align:center}#whoP:empty{display:none}
+#kids .rid{border-style:dashed}#kids .rid b{flex:none}
+#kids .rid[aria-pressed=true]{background:#ffe53b;border:4px solid #fff}#kids .rid[aria-pressed=true] b,#kids .rid[aria-pressed=true] small{color:#22135c}
 #saved{display:none;position:absolute;left:50%;bottom:calc(max(22px,5vh) + 76px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);margin:0;padding:8px 20px;border-radius:22px;background:#22135ce6;font-size:18px;text-wrap:balance}
 .bye #saved{display:block}.quem #saved{display:none}
 @media (max-height:480px){#saved{bottom:70px;padding:4px 16px;font-size:16px}}
@@ -201,7 +204,8 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
 <section id="who" aria-labelledby="whoT">
   <h2 id="whoT">Quem vai jogar?</h2>
   <ul id="kids"></ul>
-  <button id="out" type="button" aria-pressed="false">Tirar uma criança</button>
+  <p id="whoP" role="status"></p>
+  <div id="outRow"><button id="out" type="button">Tirar uma criança</button><button id="outX" type="button" hidden>Voltar</button><button id="outGo" type="button" hidden></button></div>
   <p id="noDisk" hidden>Este navegador não guarda o progresso. Ao fechar o jogo, a lista se apaga.</p>
 </section>
 <button id="gear" type="button" aria-label="Ajustes" aria-expanded="false" aria-controls="tune"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.0 4.7L10.2 1.6L13.8 1.6L14.0 4.7L15.7 5.4L18.1 3.3L20.7 5.9L18.6 8.3L19.3 10.0L22.4 10.2L22.4 13.8L19.3 14.0L18.6 15.7L20.7 18.1L18.1 20.7L15.7 18.6L14.0 19.3L13.8 22.4L10.2 22.4L10.0 19.3L8.3 18.6L5.9 20.7L3.3 18.1L5.4 15.7L4.7 14.0L1.6 13.8L1.6 10.2L4.7 10.0L5.4 8.3L3.3 5.9L5.9 3.3L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2Z"/></svg></button>
@@ -2277,7 +2281,8 @@ function start(saved) {   // saved: lista de crianças guardada quando a página
   const listOf = l => Array.isArray(l) ? l.filter(p => p && typeof p.id === 'string' && typeof p.nome === 'string') : null, worldsOf = l => new Set(Array.isArray(l) ? l.filter(i => Number.isInteger(i) && i >= 0 && i < 7) : []);
   const nextOf = l => { let q = 0; while (l.has(q)) q++; return q; };
   let kids = listOf(read('jogadores')) || listOf(saved?.kids), me = null, before = worldsOf(read('progresso'));
-  const change = f => { kids = f(listOf(read('jogadores')) || kids || []); write('jogadores', kids); };   // lê de novo antes de gravar: o jogo pode estar aberto em outra aba
+  let kept = true; const latest = () => kept && listOf(read('jogadores')) || kids || [];   // kept: a última gravação deu certo. Sem ela, vale a lista da memória
+  const change = f => { kids = f(latest()); kept = write('jogadores', kids); };   // lê de novo antes de gravar: o jogo pode estar aberto em outra aba
   const keepMe = o => { if (me) { Object.assign(me, o); change(l => l.map(p => p.id === me.id ? me : p)); } };
   const task = () => quest === 0 ? { title: ESTACAO.titulo, text: ESTACAO.missao } : quest === 1 ? { title: CRISTAIS.titulo, text: CRISTAIS.missao } : quest === 2 ? { title: FLORESTA.titulo, text: FLORESTA.missao } : quest === 3 ? { title: MORADORES.titulo, text: MORADORES.missao } : quest === 4 ? { title: TEMPO.titulo, text: TEMPO.missao } : quest === 5 ? { title: DOCES.titulo, text: DOCES.missao } : quest === 6 ? { title: AMIZADE.titulo, text: AMIZADE.missao } : quest < 7 ? MISSION : FIM;
   function mission() {                                        // põe a missão atual na mesa, nos feixes e no texto
@@ -3880,24 +3885,27 @@ function start(saved) {   // saved: lista de crianças guardada quando a página
     for (const id of ['kidNow', 'swap', 'robotA', 'again', 'drop', 'exit']) $(id).hidden = !me;
     if (me) { $('kidNow').querySelector('b').textContent = me.nome; $('kidNow').style.setProperty('--c', me.cor || KIDHUE[0]); photo(model, $('kidNow').firstElementChild); } calmDown();
   }
-  let ridding = false, doomed = 0;                            // ridding: a lista está no modo de tirar crianças. doomed: espera pelo segundo toque
+  let ridding = false, doomed = null;                         // ridding: a lista está no modo de tirar uma criança. doomed: a criança escolhida, que só sai no botão "Tirar"
   function showWho(focus, rid = false) {
-    clearTimeout(doomed); bye(false);
-    kids = listOf(read('jogadores')) || kids || []; $('noDisk').hidden = write('jogadores', kids); ridding = rid && kids.length > 0;
-    $('whoT').textContent = ridding ? 'Quem você quer tirar?' : 'Quem vai jogar?'; $('out').hidden = !kids.length; $('out').textContent = ridding ? 'Pronto' : 'Tirar uma criança'; $('out').setAttribute('aria-pressed', ridding);
+    bye(false); $('whoP').textContent = '';
+    kids = latest(); $('noDisk').hidden = kept = write('jogadores', kids); ridding = rid && kids.length > 0;
+    $('whoT').textContent = ridding ? 'Quem você quer tirar?' : 'Quem vai jogar?'; $('out').hidden = ridding || !kids.length; $('outX').hidden = !ridding; doom(null); if (ridding) $('whoP').textContent = 'Toque na criança que vai sair da lista.';
     const card = (cls, hue, pic, name, info) => { const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('b'), i = document.createElement('small'); b.type = 'button'; b.className = cls; b.style.setProperty('--c', hue); n.textContent = name; i.textContent = info; b.append(pic, n, i); li.append(b); return li; };
     const plus = document.createElement('i'); plus.textContent = '+'; plus.setAttribute('aria-hidden', 'true');
-    $('kids').replaceChildren(...kids.map(p => { const q = nextOf(worldsOf(p.feitos)), li = card('', p.cor || KIDHUE[0], photo(ROBOTS[p.robo?.model] ? p.robo.model : 0), p.nome, q < 7 ? 'Mundo ' + (q + 1) : 'Todos os mundos'); li.firstChild.dataset.id = p.id; if (ridding) { li.firstChild.classList.add('rid'); li.firstChild.lastChild.textContent = 'Tirar'; } li.firstChild.addEventListener('click', () => ridding ? rid1(p, li.firstChild) : playAs(p)); return li; }), ...ridding ? [] : [card('new', '#ffe53b', plus, 'Nova criança', '')]);
+    $('kids').replaceChildren(...kids.map(p => { const q = nextOf(worldsOf(p.feitos)), li = card('', p.cor || KIDHUE[0], photo(ROBOTS[p.robo?.model] ? p.robo.model : 0), p.nome, q < 7 ? 'Mundo ' + (q + 1) : 'Todos os mundos'); li.firstChild.dataset.id = p.id; if (ridding) { li.firstChild.classList.add('rid'); li.firstChild.setAttribute('aria-pressed', false); } li.firstChild.addEventListener('click', () => ridding ? doom(p) : playAs(p)); return li; }), ...ridding ? [] : [card('new', '#ffe53b', plus, 'Nova criança', '')]);
     if (!ridding) $('kids').lastChild.firstChild.addEventListener('click', () => { if (intro.t < 0) openJoin(true); });
     document.body.classList.add('quem'); $('who').scrollTop = 0;
     ($('kids').querySelector('[data-id="' + CSS.escape(focus || read('ultima') || '') + '"]') || $('kids').querySelector('button')).focus({ preventScroll: !focus });
   }
-  function rid1(p, b) {                                       // tirar pela lista: o primeiro toque pergunta, o segundo apaga
-    const calm1 = () => { clearTimeout(doomed); for (const o of $('kids').querySelectorAll('.sure')) { o.classList.remove('sure'); o.lastChild.textContent = 'Tirar'; } };
-    if (!b.classList.contains('sure')) { calm1(); b.classList.add('sure'); b.lastChild.textContent = 'Tirar mesmo?'; doomed = setTimeout(calm1, 5000); return; }
-    const y = $('who').scrollTop; change(l => l.filter(k => k.id !== p.id)); showWho('', true); $('who').scrollTop = y;
+  function doom(p) {                                          // escolhe quem vai sair e mostra o botão que confirma
+    doomed = p; $('outGo').hidden = !p; if (!p) return;
+    $('outGo').textContent = 'Tirar ' + p.nome; $('whoP').textContent = 'O progresso de ' + p.nome + ' será apagado.';
+    for (const b of $('kids').querySelectorAll('.rid')) b.setAttribute('aria-pressed', b.dataset.id === p.id);
+    $('outGo').scrollIntoView({ block: 'nearest' });
   }
-  $('out').addEventListener('click', () => { if (intro.t < 0) { showWho('', !ridding); $('out').focus({ preventScroll: true }); } });
+  $('out').addEventListener('click', () => { if (intro.t < 0) showWho('', true); });
+  $('outX').addEventListener('click', () => { showWho(); $('out').focus({ preventScroll: true }); });
+  $('outGo').addEventListener('click', () => { const p = doomed; if (!p) return; change(l => l.filter(k => k.id !== p.id)); showWho(); $('whoP').textContent = p.nome + ' saiu da lista.'; });
   const bye = on => { document.body.classList.toggle('bye', on); $('saved').textContent = on ? 'Progresso guardado. Já pode fechar o jogo.' : ''; };
   function loadKid(p) {                                          // passa a jogar com esta criança
     me = p; typed = typeof p.robo?.typed === 'string' ? p.robo.typed.slice(0, 14) : ''; $('botName').value = typed;
@@ -3907,7 +3915,7 @@ function start(saved) {   // saved: lista de crianças guardada quando a página
   function toWho(title) {                                     // volta à abertura: na lista de crianças ou, com title, no botão INICIAR
     me = null; hush(); openTune(false); closeCard(); quit(); place(false); B.step = 'in'; B.open = 0; holo.visible = false; trip = lift = -1; up = false; beam.visible = dogBeam.visible = false; bot.scale.set(1, 1, 1);
     home(); S.dir = 0; heel(); intro.on = true; intro.t = -1; intro.age = 0; document.body.classList.add('title'); setTune(); setPlay(); kidPanel();
-    if (title) { document.body.classList.remove('quem'); bye(!!write('jogadores', kids)); $('play').focus({ preventScroll: true }); } else showWho();
+    if (title) { document.body.classList.remove('quem'); bye(kept = write('jogadores', kids)); $('play').focus({ preventScroll: true }); } else showWho();
   }
   for (const [id, title] of [['swap', false], ['exit', true]]) $(id).addEventListener('click', () => { if (moving()) return; const go = () => toWho(title); openTune(false); if (ST.card) closeCard(); if (!ST.stay(go)) go(); });   // no meio da missão, pergunta antes
   let from = 'velho';
@@ -3924,7 +3932,7 @@ function start(saved) {   // saved: lista de crianças guardada quando a página
   addEventListener('keydown', e => { if (e.key !== 'Escape' || !intro.on || intro.t >= 0) return; if (document.body.classList.contains('join')) leaveJoin(); else if ($('tune').hidden && ridding && document.body.classList.contains('quem')) showWho(); else if ($('tune').hidden && document.body.classList.contains('quem')) { document.body.classList.remove('quem'); $('play').focus({ preventScroll: true }); } });
   $('nick').addEventListener('input', () => { $('joinE').textContent = ''; });
   $('joinF').addEventListener('submit', e => {
-    e.preventDefault(); const nome = $('nick').value.trim().replace(/\s+/g, ' ').slice(0, 14), same = a => a.toLocaleLowerCase('pt-BR'), now = listOf(read('jogadores')) || kids || [];
+    e.preventDefault(); const nome = $('nick').value.trim().replace(/\s+/g, ' ').slice(0, 14), same = a => a.toLocaleLowerCase('pt-BR'), now = latest();
     const bad = !nome ? 'Escreva um apelido.' : now.some(p => same(p.nome) === same(nome)) ? 'Já existe ' + nome + ' na lista. Escreva outro apelido.' : '';
     if (bad) { $('joinE').textContent = bad; $('nick').focus({ preventScroll: true }); return; }
     const old = read('robo'), used = h => now.filter(p => p.cor === h).length, cor = KIDHUE.reduce((a, h) => used(h) < used(a) ? h : a);
