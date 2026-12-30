@@ -152,6 +152,15 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
 #kids small{font-size:17px;line-height:1.2;color:#dcd4ff}
 #kids .new{border-style:dashed;background:#22135cb0}
 #kids i{display:grid;place-items:center;width:84px;height:84px;margin:21px;border-radius:50%;background:#ffe53b;color:#22135c;font:700 60px/1 "Baloo 2",system-ui,sans-serif}
+#kids:has(+#out:not([hidden])){margin-bottom:0}
+#out{flex:none;margin:0 0 auto;background:#22135ce6}#out:hover{background:#3d2391}#out[hidden]{display:none}
+#out[aria-pressed=true]{min-width:190px;min-height:50px;border-radius:25px;background:#ffe53b;color:#22135c;font-weight:700;font-size:19px}
+#kids .rid{border-style:dashed}#kids .rid b{flex:none}#kids .rid small{white-space:nowrap;margin-top:3px;padding:2px 14px;border-radius:14px;background:#fff;color:#22135c;font-weight:700}
+#kids .sure,#kids .sure:hover{background:#ffe53b;border-color:#fff}#kids .sure b{color:#22135c}#kids .sure small{background:#22135c;color:#fff}
+#saved{display:none;position:absolute;left:50%;bottom:calc(max(22px,5vh) + 76px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);margin:0;padding:8px 20px;border-radius:22px;background:#22135ce6;font-size:18px;text-wrap:balance}
+.bye #saved{display:block}.quem #saved{display:none}
+@media (max-height:480px){#saved{bottom:70px;padding:4px 16px;font-size:16px}}
+#exit{display:block;width:100%;margin-top:10px;background:#5a42b8}#exit:hover{background:#6a4fd0}
 #noDisk{margin:0;padding:8px 18px;border-radius:18px;background:#22135c;text-align:center}
 #tune [hidden]{display:none}
 #kidNow{display:flex;align-items:center;gap:12px;margin:0 0 10px}
@@ -192,6 +201,7 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
 <section id="who" aria-labelledby="whoT">
   <h2 id="whoT">Quem vai jogar?</h2>
   <ul id="kids"></ul>
+  <button id="out" type="button" aria-pressed="false">Tirar uma criança</button>
   <p id="noDisk" hidden>Este navegador não guarda o progresso. Ao fechar o jogo, a lista se apaga.</p>
 </section>
 <button id="gear" type="button" aria-label="Ajustes" aria-expanded="false" aria-controls="tune"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.0 4.7L10.2 1.6L13.8 1.6L14.0 4.7L15.7 5.4L18.1 3.3L20.7 5.9L18.6 8.3L19.3 10.0L22.4 10.2L22.4 13.8L19.3 14.0L18.6 15.7L20.7 18.1L18.1 20.7L15.7 18.6L14.0 19.3L13.8 22.4L10.2 22.4L10.0 19.3L8.3 18.6L5.9 20.7L3.3 18.1L5.4 15.7L4.7 14.0L1.6 13.8L1.6 10.2L4.7 10.0L5.4 8.3L3.3 5.9L5.9 3.3L8.3 5.4ZM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2Z"/></svg></button>
@@ -207,6 +217,7 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
   <fieldset><legend>Ordem dos passos</legend><div class="seg" id="ordem"><button type="button" value="muda">Muda a cada vez</button><button type="button" value="fixa">Sempre igual</button></div></fieldset>
   <button id="again" type="button" hidden>Recomeçar do Mundo 1</button>
   <button id="drop" type="button" hidden></button>
+  <button id="exit" type="button" hidden>Sair do jogo</button>
 </section>
 <section id="mission" class="off" aria-labelledby="mTitle" aria-live="polite">
   <h2 id="mTitle"></h2>
@@ -236,6 +247,7 @@ button:focus-visible{outline:3px solid #ffe53b;outline-offset:3px}
 </section>
 <section id="open" aria-label="Abertura">
   <h1 aria-label="Os Sete Portais">Os Sete <b><span aria-hidden="true" style="color:#6fdcff">P</span><span aria-hidden="true" style="color:#ff6a3a">o</span><span aria-hidden="true" style="color:#6ae05a">r</span><span aria-hidden="true" style="color:#ffc04a">t</span><span aria-hidden="true" style="color:#3fa0ff">a</span><span aria-hidden="true" style="color:#ff7ac8">i</span><span aria-hidden="true" style="color:#c0a0ff">s</span></b></h1>
+  <p id="saved" role="status"></p>
   <button id="play" type="button">INICIAR</button>
 </section>
 <div id="steps"><button id="stepsIn" type="button" aria-label="Ouvir o passo de agora"><span id="now"></span><span id="row" aria-hidden="true"></span></button></div>
@@ -3865,40 +3877,51 @@ function start(saved) {   // saved: lista de crianças guardada quando a página
   // ---------- Quem vai jogar? ----------
   const KIDHUE = ['#ffc04a', '#ff7ac8', '#6fdcff', '#6ae05a', '#ff8a5a', '#c0a0ff', '#7fa8ff'];
   function kidPanel() {                                       // parte da engrenagem que fala de quem está jogando
-    for (const id of ['kidNow', 'swap', 'robotA', 'again', 'drop']) $(id).hidden = !me;
+    for (const id of ['kidNow', 'swap', 'robotA', 'again', 'drop', 'exit']) $(id).hidden = !me;
     if (me) { $('kidNow').querySelector('b').textContent = me.nome; $('kidNow').style.setProperty('--c', me.cor || KIDHUE[0]); photo(model, $('kidNow').firstElementChild); } calmDown();
   }
-  function showWho(focus) {
-    kids = listOf(read('jogadores')) || kids || []; $('noDisk').hidden = write('jogadores', kids);
+  let ridding = false, doomed = 0;                            // ridding: a lista está no modo de tirar crianças. doomed: espera pelo segundo toque
+  function showWho(focus, rid = false) {
+    clearTimeout(doomed); bye(false);
+    kids = listOf(read('jogadores')) || kids || []; $('noDisk').hidden = write('jogadores', kids); ridding = rid && kids.length > 0;
+    $('whoT').textContent = ridding ? 'Quem você quer tirar?' : 'Quem vai jogar?'; $('out').hidden = !kids.length; $('out').textContent = ridding ? 'Pronto' : 'Tirar uma criança'; $('out').setAttribute('aria-pressed', ridding);
     const card = (cls, hue, pic, name, info) => { const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('b'), i = document.createElement('small'); b.type = 'button'; b.className = cls; b.style.setProperty('--c', hue); n.textContent = name; i.textContent = info; b.append(pic, n, i); li.append(b); return li; };
     const plus = document.createElement('i'); plus.textContent = '+'; plus.setAttribute('aria-hidden', 'true');
-    $('kids').replaceChildren(...kids.map(p => { const q = nextOf(worldsOf(p.feitos)), li = card('', p.cor || KIDHUE[0], photo(ROBOTS[p.robo?.model] ? p.robo.model : 0), p.nome, q < 7 ? 'Mundo ' + (q + 1) : 'Todos os mundos'); li.firstChild.dataset.id = p.id; li.firstChild.addEventListener('click', () => playAs(p)); return li; }), card('new', '#ffe53b', plus, 'Nova criança', ''));
-    $('kids').lastChild.firstChild.addEventListener('click', () => { if (intro.t < 0) openJoin(true); });
+    $('kids').replaceChildren(...kids.map(p => { const q = nextOf(worldsOf(p.feitos)), li = card('', p.cor || KIDHUE[0], photo(ROBOTS[p.robo?.model] ? p.robo.model : 0), p.nome, q < 7 ? 'Mundo ' + (q + 1) : 'Todos os mundos'); li.firstChild.dataset.id = p.id; if (ridding) { li.firstChild.classList.add('rid'); li.firstChild.lastChild.textContent = 'Tirar'; } li.firstChild.addEventListener('click', () => ridding ? rid1(p, li.firstChild) : playAs(p)); return li; }), ...ridding ? [] : [card('new', '#ffe53b', plus, 'Nova criança', '')]);
+    if (!ridding) $('kids').lastChild.firstChild.addEventListener('click', () => { if (intro.t < 0) openJoin(true); });
     document.body.classList.add('quem'); $('who').scrollTop = 0;
     ($('kids').querySelector('[data-id="' + CSS.escape(focus || read('ultima') || '') + '"]') || $('kids').querySelector('button')).focus({ preventScroll: !focus });
   }
+  function rid1(p, b) {                                       // tirar pela lista: o primeiro toque pergunta, o segundo apaga
+    const calm1 = () => { clearTimeout(doomed); for (const o of $('kids').querySelectorAll('.sure')) { o.classList.remove('sure'); o.lastChild.textContent = 'Tirar'; } };
+    if (!b.classList.contains('sure')) { calm1(); b.classList.add('sure'); b.lastChild.textContent = 'Tirar mesmo?'; doomed = setTimeout(calm1, 5000); return; }
+    const y = $('who').scrollTop; change(l => l.filter(k => k.id !== p.id)); showWho('', true); $('who').scrollTop = y;
+  }
+  $('out').addEventListener('click', () => { if (intro.t < 0) { showWho('', !ridding); $('out').focus({ preventScroll: true }); } });
+  const bye = on => { document.body.classList.toggle('bye', on); $('saved').textContent = on ? 'Progresso guardado. Já pode fechar o jogo.' : ''; };
   function loadKid(p) {                                          // passa a jogar com esta criança
     me = p; typed = typeof p.robo?.typed === 'string' ? p.robo.typed.slice(0, 14) : ''; $('botName').value = typed;
     const had = worldsOf(p.feitos); done.clear(); ST.last = null; CV.want = null; mark([...had]); pick(ROBOTS[p.robo?.model] ? p.robo.model : 0); setTune(p.ajustes); setPlay(p.missao); kidPanel(); write('ultima', p.id);
   }
   function playAs(p) { if (!intro.on || intro.t >= 0 || garage) return; openTune(false); loadKid(p); intro.t = 0; $('open').classList.add('off'); $('who').classList.add('off'); woof(); canvas.focus({ preventScroll: true }); }
-  function toWho() {                                          // volta à abertura, na lista de crianças
+  function toWho(title) {                                     // volta à abertura: na lista de crianças ou, com title, no botão INICIAR
     me = null; hush(); openTune(false); closeCard(); quit(); place(false); B.step = 'in'; B.open = 0; holo.visible = false; trip = lift = -1; up = false; beam.visible = dogBeam.visible = false; bot.scale.set(1, 1, 1);
-    home(); S.dir = 0; heel(); intro.on = true; intro.t = -1; intro.age = 0; document.body.classList.add('title'); setTune(); setPlay(); kidPanel(); showWho();
+    home(); S.dir = 0; heel(); intro.on = true; intro.t = -1; intro.age = 0; document.body.classList.add('title'); setTune(); setPlay(); kidPanel();
+    if (title) { document.body.classList.remove('quem'); bye(!!write('jogadores', kids)); $('play').focus({ preventScroll: true }); } else showWho();
   }
-  $('swap').addEventListener('click', () => { if (moving()) return; openTune(false); if (ST.card) closeCard(); if (!ST.stay(toWho)) toWho(); });   // no meio da missão, pergunta antes
+  for (const [id, title] of [['swap', false], ['exit', true]]) $(id).addEventListener('click', () => { if (moving()) return; const go = () => toWho(title); openTune(false); if (ST.card) closeCard(); if (!ST.stay(go)) go(); });   // no meio da missão, pergunta antes
   let from = 'velho';
   function showFrom() { const on = !kids?.length && !joined && before.size > 0, q = nextOf(before); $('from').hidden = !on; const [a, b] = $('from').querySelectorAll('button'); a.textContent = (q < 7 ? 'Mundo ' + (q + 1) : 'Fim do jogo') + ' (já salvo)'; a.setAttribute('aria-pressed', from === 'velho'); b.setAttribute('aria-pressed', from === 'zero'); }
   for (const b of $('from').querySelectorAll('button')) b.addEventListener('click', () => { from = b.value; showFrom(); });
   let joined = !!kids;                                        // alguém já foi cadastrado aqui: o progresso antigo já teve dono
   function openJoin(on) {
-    if (on && (!intro.on || intro.t >= 0)) return;
+    if (on && (!intro.on || intro.t >= 0)) return; bye(false);
     openTune(false); garage = on; for (const k in keys) keys[k] = 0; document.body.classList.toggle('garage', on); document.body.classList.toggle('join', on); document.body.classList.remove('typing');
     if (on) { const old = read('robo'); $('nick').value = ''; $('joinE').textContent = ''; showFrom(); typed = ''; pick(!joined && ROBOTS[old?.model] ? old.model : (kids?.length || 0) % ROBOTS.length); $('nick').focus({ preventScroll: true }); }
   }
   const leaveJoin = id => { openJoin(false); if (kids?.length) showWho(id); else { document.body.classList.remove('quem'); $('play').focus({ preventScroll: true }); } };
   $('joinX').addEventListener('click', () => leaveJoin());
-  addEventListener('keydown', e => { if (e.key !== 'Escape' || !intro.on || intro.t >= 0) return; if (document.body.classList.contains('join')) leaveJoin(); else if ($('tune').hidden && document.body.classList.contains('quem')) { document.body.classList.remove('quem'); $('play').focus({ preventScroll: true }); } });
+  addEventListener('keydown', e => { if (e.key !== 'Escape' || !intro.on || intro.t >= 0) return; if (document.body.classList.contains('join')) leaveJoin(); else if ($('tune').hidden && ridding && document.body.classList.contains('quem')) showWho(); else if ($('tune').hidden && document.body.classList.contains('quem')) { document.body.classList.remove('quem'); $('play').focus({ preventScroll: true }); } });
   $('nick').addEventListener('input', () => { $('joinE').textContent = ''; });
   $('joinF').addEventListener('submit', e => {
     e.preventDefault(); const nome = $('nick').value.trim().replace(/\s+/g, ' ').slice(0, 14), same = a => a.toLocaleLowerCase('pt-BR'), now = listOf(read('jogadores')) || kids || [];

@@ -10,7 +10,7 @@ Também dá para baixar os arquivos (botão **Code**, depois **Download ZIP**), 
 
 Os controles estão no [manual do usuário](manual-do-usuario.pdf). Ele ainda descreve a versão 1.0, sem as missões.
 
-## O que tem na versão 3.1
+## O que tem na versão 3.2
 
 O planeta principal, o centro de controle e uma missão em cada mundo:
 
@@ -22,7 +22,7 @@ O planeta principal, o centro de controle e uma missão em cada mundo:
 6. **Fábrica de Doces**: separar os doces quando a regra muda.
 7. **Parque da Amizade**: construir uma roda-gigante com os amigos.
 
-Há cinco modelos de robô para escolher, e o cachorro robô Boby dá dicas pelo caminho. As missões são faladas em português. Várias crianças podem usar o mesmo aparelho: a tela **Quem vai jogar?** guarda o robô, os ajustes e os mundos concluídos de cada uma. Tudo fica só no navegador daquele aparelho, então prefira usar um apelido.
+Há cinco modelos de robô para escolher, e o cachorro robô Boby dá dicas pelo caminho. As missões são faladas em português. Várias crianças podem usar o mesmo aparelho: a tela **Quem vai jogar?** guarda o robô, os ajustes e os mundos concluídos de cada uma. Tudo fica só no navegador daquele aparelho, então prefira usar um apelido. A própria tela permite tirar uma criança da lista, e a engrenagem tem o botão **Sair do jogo**.
 
 ## Arquivos
 
